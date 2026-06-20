@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="theme.css">
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            cursor: none;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 20px;
+            background: transparent;
+            color: var(--text-main);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        #projects-container {
+            padding: 40px 20px 80px;
+            background-color: transparent;
+            text-align: center;
+        }
+
+        .tab-titles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0 40px;
+
+        }
+
+        .tab-links {
+            cursor: none;
+            padding: 10px 24px;
+            margin: 5px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            color: var(--text-main);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-links:hover {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--glow);
+        }
+
+        .active-link {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 5px 15px var(--glow);
+        }
+
+        .projects-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .active-tab {
+            display: grid;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            padding-bottom: 20px;
+            backdrop-filter: blur(12px);
+            color: var(--text-main);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--glow);
+            border-color: var(--accent-1);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .project-card h3 {
+            margin: 20px 0 10px;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .project-card p {
+            padding: 0 20px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .tags {
+            padding: 10px 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .tags span {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .project-links {
+            padding: 10px 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .project-links a {
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-1);
+            transition: color 0.3s ease;
+            cursor: none;
+        }
+
+        .project-links a:hover {
+            color: var(--accent-2);
+            text-shadow: 0 0 10px var(--glow);
+        }
+
+        /* Footer Styling */
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 25px 10px;
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+        }
+
+        footer a {
+            color: var(--accent-1);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            color: var(--accent-2);
+        }
+
+        /* Responsive adjustments for mobile and tablets */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .tab-links {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+
+            .project-card img {
+                height: 140px;
+            }
+
+            .project-card h3 {
+                font-size: 1rem;
+                margin: 10px 0 5px;
+            }
+
+            .project-card p {
+                font-size: 0.85rem;
+            }
+
+            .tags span {
+                font-size: 0.65rem;
+                padding: 4px 8px;
+            }
+
+            .left-arrow::before {
+                font-size: 24px;
+                padding: 4px 15px;
+                top: 25px;
+                left: 10px;
+            }
+
+            #projects-container {
+                padding: 30px 10px;
+            }
+
+            .project-links a {
+                font-size: 0.8rem;
+            }
+
+            .tab-titles {
+                margin: 15px 0 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tab-links {
+                flex: 1 1 100%;
+                margin: 4px 0;
+                text-align: center;
+            }
+
+            .tab-titles {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card img {
+                height: 130px;
+            }
+
+            .project-card {
+                margin: 0 auto;
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle-global" id="themeToggleGlobal" title="Toggle Theme">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Particles Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <header>
+        <h1 style="font-size: 3.5rem; font-weight: 800; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><i class="fas fa-project-diagram"></i> Project Showcase</h1>
+        <p style="color: var(--text-muted); margin-top: 10px;">Grouped by Sangmesh</p>
+    </header>
+
+    <div id="projects-container">
+        <div class="tab-titles">
+            <p class="tab-links active-link" onclick="opentab(event, 'web-projects')">Web Development</p>
+            <p class="tab-links" onclick="opentab(event, 'ai-projects')">AI & Machine Learning</p>
+            <p class="tab-links" onclick="opentab(event, 'dsa-projects')">DSA with JAVA</p>
+            <p class="tab-links" onclick="opentab(event, 'cyber-projects')">CyberSecurity</p>
+            <p class="tab-links" onclick="opentab(event, 'datascience-projects')">Data Science</p>
+            <p class="tab-links" onclick="opentab(event, 'cloud-projects')">Cloud Computing</p>
+        </div>
+        <!-- web projects -->
+        <!-- Template for all project categories -->
+        <div class="projects-grid active-tab" id="web-projects">
+            <!-- Sample Project Card -->
+            <div class="project-card" id="web-projects">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.8U8a1_7sWasjRWYn5BqtAQDQEs?r=0&pid=ImgDet&w=184&h=265&c=7&dpr=1.3&o=7&rm=3"
+                    alt="Project 1 Screenshot">
+                <h3>Real E-State Portal</h3>
+                <p>A responsive portfolio built using HTML, CSS, and JavaScript.</p>
+                <div class="tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <img src="https://sagartech.co.in/blogs/wp-content/uploads/2024/08/Ecommerce-Website-Design-Feature-Image-scaled.webp"
+                    alt="Project 2 Screenshot">
+                <h3>E-Commerce UI</h3>
+                <p>RESTful API for task management with Node.js and MongoDB.</p>
+                <div class="tags">
+                    <span>Node.js</span><span>Express</span><span>MongoDB</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.DV91nLUy5HgBMr57C89VnwHaET?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="Project 3 Screenshot">
+                <h3>Job Portal</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="port.png" alt="Project 4 Screenshot">
+                <h3>Portfolio</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+        </div>
+        <!-- ai projects -->
+        <!-- Repeat the same block for each category, changing only the id -->
+        <div class="projects-grid" id="ai-projects">
+            <div class="project-card" id="ai-projects">
+                <img src="https://chatmaxima.com/blog/wp-content/uploads/2023/07/Blue-Chatbot-Technology-Youtube-Thumbnail-5.png"
+                    alt="Project 1 Screenshot">
+                <h3>Chat Bot For Customer Services</h3>
+                <p>A responsive portfolio built using HTML, CSS, and JavaScript.</p>
+                <div class="tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <img src="https://th.bing.com/th/id/OIP.i8K0dpr_CH2KVEZjL_vZ0QHaD_?w=336&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                    alt="Project 2 Screenshot">
+                <h3>Self Driving Car Simulation</h3>
+                <p>RESTful API for task management with Node.js and MongoDB.</p>
+                <div class="tags">
+                    <span>Node.js</span><span>Express</span><span>MongoDB</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <img src="https://pub.mdpi-res.com/sensors/sensors-22-00323/article_deploy/html/images/sensors-22-00323-g001.png?1641287025"
+                    alt="Project 3 Screenshot">
+                <h3>Human Activity Recognition</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+            <!-- project 4 -->
+            <div class="project-card">
+                <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2024/01/multilingual.jpg"
+                    alt="Project 4 Screenshot">
+                <h3>Multi-Lingual ASR</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- dsa projects -->
+        <div class="projects-grid" id="dsa-projects">
+            <div class="project-card" id="dsa-projects">
+                <img src="https://simpletechtalks.com/wp-content/uploads/2022/02/TrieAutoComplete.png"
+                    alt="Project 1 Screenshot">
+                <h3>Trie-Based Autocomplete Engine</h3>
+                <p>A responsive portfolio built using HTML, CSS, and JavaScript.</p>
+                <div class="tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <img src="https://image.slidesharecdn.com/chapter5-datacompression-160420034323/95/chapter-5-data-compression-25-638.jpg?cb=1461123945"
+                    alt="Project 2 Screenshot">
+                <h3>Huffman Encoding Compression Tool</h3>
+                <p>RESTful API for task management with Node.js and MongoDB.</p>
+                <div class="tags">
+                    <span>Node.js</span><span>Express</span><span>MongoDB</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <img src="https://th.bing.com/th/id/OIP.WkjLVg3I_dhCabLSS83a3gHaEU?w=274&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                    alt="Project 3 Screenshot">
+                <h3>Online Voting Leaderboard (Heap)</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+            <!-- project 4 -->
+            <div class="project-card">
+                <img src="https://www.eddywm.com/content/images/2020/10/lru-cache-scaled500-1.png"
+                    alt="Project 4 Screenshot">
+                <h3>LRU Cache System</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+        </div>
+        <!-- cyber projects -->
+        <div class="projects-grid" id="cyber-projects">
+            <div class="project-card" id="cyber-projects">
+                <img src="https://th.bing.com/th/id/OIP.edbDtAHZirPeSqefekB2VQHaDI?w=330&h=148&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                    alt="Project 1 Screenshot">
+                <h3>Secure File Sharing System</h3>
+                <p>A responsive portfolio built using HTML, CSS, and JavaScript.</p>
+                <div class="tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <img src="https://1.bp.blogspot.com/-G7vLeW8AqmY/Vt20Szhj1_I/AAAAAAAAAYM/Pm66JUS1e5c/s1600/IDS.jpg"
+                    alt="Project 2 Screenshot">
+                <h3>Intrusion Detection System</h3>
+                <p>RESTful API for task management with Node.js and MongoDB.</p>
+                <div class="tags">
+                    <span>Node.js</span><span>Express</span><span>MongoDB</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/311dc7172311753.647d8d7cd5a8d.png"
+                    alt="Project 3 Screenshot">
+                <h3>Password Manager</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+            <!-- project 4 -->
+            <div class="project-card">
+                <img src="https://www.lifewire.com/thmb/MQzC2d0AJFRwhkCpWSx5bIHZN6I=/2190x1369/filters:fill(auto,1)/GettyImages-860969670-5ae1f89e3128340037c6a2dd.jpg"
+                    alt="Project 4 Screenshot">
+                <h3>Lost Data Retrieval</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+        </div>
+        <!-- datascience projects -->
+        <div class="projects-grid" id="datascience-projects">
+            <div class="project-card" id="datascience-projects">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/002/464/024/small_2x/customer-segmentation-word-concepts-banner-vector.jpg"
+                    alt="Project 1 Screenshot">
+                <h3>Customer Segmentation for Marketing</h3>
+                <p>A responsive portfolio built using HTML, CSS, and JavaScript.</p>
+                <div class="tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <img src="https://ai-cases.com/wp-content/uploads/2021/12/L2-1.png" alt="Project 2 Screenshot">
+                <h3>Fraud Detection in Financial Transactions.</h3>
+                <p>RESTful API for task management with Node.js and MongoDB.</p>
+                <div class="tags">
+                    <span>Node.js</span><span>Express</span><span>MongoDB</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <img src="https://th.bing.com/th/id/OIP.UpC-IVu1GHpUXlJtZ-5U0wHaEx?w=274&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                    alt="Project 3 Screenshot">
+                <h3>Personalized Marketing Campaigns.</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+            <!-- project 4 -->
+            <div class="project-card">
+                <img src="https://online-machine-learning-training-courses-99.webself.net/file/si1542062/maching-learning-fi23669850x510.jpg"
+                    alt="Project 4 Screenshot">
+                <h3>Employee Attrition with the Machine Learning</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+        </div>
+        <!-- cloud-projects -->
+        <div class="projects-grid" id="cloud-projects">
+            <div class="project-card" id="cloud-projects">
+                <img src="https://www.outrightcrm.com/wp-content/uploads/2024/08/image-6-1.png"
+                    alt="Project 1 Screenshot">
+                <h3>Cloud-Based Learning Managment System</h3>
+                <p>A responsive portfolio built using HTML, CSS, and JavaScript.</p>
+                <div class="tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <img src="https://th.bing.com/th/id/OIP.AQ9JMljgGxRwzar-r_2qAAHaEm?w=288&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                    alt="Project 2 Screenshot">
+                <h3>Cloud Storage Solution</h3>
+                <p>RESTful API for task management with Node.js and MongoDB.</p>
+                <div class="tags">
+                    <span>Node.js</span><span>Express</span><span>MongoDB</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <img src="https://th.bing.com/th/id/OIP.R8u2oZrCGJoIbuaPmHFBWwHaD4?w=315&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                    alt="Project 3 Screenshot">
+                <h3>Cloud-Based E-Commerce Platform</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+            <!-- project 4 -->
+            <div class="project-card">
+                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/334cf7118199331.60846b4dee56e.jpg"
+                    alt="Project 4 Screenshot">
+                <h3>E-Learning</h3>
+                <p>Front-end UI for an e-commerce store using React and Tailwind CSS.</p>
+                <div class="tags">
+                    <span>React</span><span>Tailwind</span><span>Vercel</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 Live</a>
+                    <a href="#" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer>
+        &copy; <span id="year"></span> Sangmesh Afzalpur. All rights reserved.
+    </footer>
+
+    <script>
+        function opentab(evt, tabname) {
+            const tablinks = document.getElementsByClassName("tab-links");
+            const tabcontents = document.getElementsByClassName("projects-grid");
+
+            for (let tab of tablinks) {
+                tab.classList.remove("active-link");
+            }
+
+            for (let content of tabcontents) {
+                content.classList.remove("active-tab");
+            }
+
+            evt.currentTarget.classList.add("active-link");
+            document.getElementById(tabname).classList.add("active-tab");
+        }
+    </script>
+    <script src="theme.js"></script>
+</body>
+
+</html>

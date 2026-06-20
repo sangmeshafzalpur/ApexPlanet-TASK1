@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DSA with Java</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        html{
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            cursor: none;
+        }
+
+        header {
+            background-color: transparent;
+            color: var(--text-main);
+            padding: 60px 20px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        nav {
+            background: var(--card-bg);
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+        }
+
+        nav a {
+            color: var(--text-main);
+            margin: 10px 15px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: none;
+        }
+
+        nav a:hover {
+            color: var(--accent-1);
+            text-shadow: 0 0 10px var(--glow);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        section {
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-left: 5px solid var(--accent-1);
+            padding: 25px;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px var(--glow);
+            border-left-color: var(--accent-2);
+        }
+
+        pre {
+            background: rgba(0,0,0,0.5);
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #10b981;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: var(--accent-1);
+            font-weight: 600;
+            cursor: none;
+        }
+
+        ul li a:hover {
+            color: var(--accent-2);
+            text-shadow: 0 0 10px var(--glow);
+        }
+
+        footer {
+            background: var(--card-bg);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 25px 0;
+            border-top: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle-global" id="themeToggleGlobal" title="Toggle Theme">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Particles Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <header>
+        <h1 style="font-size: 3.5rem; font-weight: 800; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><i class="fas fa-code"></i> DSA with Java</h1>
+        <p>Data Structures and Algorithms using Java</p>
+        <p style="color: var(--text-muted);">Grouped by Sangmesh</p>
+    </header>
+
+    <nav>
+        <a href="#intro">Introduction</a>
+        <a href="#arrays">Arrays</a>
+        <a href="#linkedlist">Linked List</a>
+        <a href="#stacks">Stacks & Queues</a>
+        <a href="#trees">Trees</a>
+        <a href="#sorting">Sorting</a>
+        <a href="#resources">Resources</a>
+    </nav>
+
+    <main>
+        <section id="intro">
+            <h2>What is DSA?</h2>
+            <p>
+                Data Structures and Algorithms (DSA) are foundational concepts in computer science. They help you write
+                efficient code and solve complex problems using structured data and logical steps.
+            </p>
+        </section>
+
+        <section id="arrays">
+            <h2>Arrays in Java</h2>
+            <div class="card">
+                <h3>Example:</h3>
+                <pre><code>int[] nums = {1, 2, 3, 4};  
+for(int i : nums) {
+  System.out.println(i);
+}</code></pre>
+                <p>Arrays are fixed-size collections used to store elements of the same type.</p>
+            </div>
+        </section>
+
+        <section id="linkedlist">
+            <h2>Linked List</h2>
+            <div class="card">
+                <h3>Example:</h3>
+                <pre><code>class Node {
+  int data;
+  Node next;
+  Node(int data) {
+    this.data = data;
+    this.next = null;
+  }
+}</code></pre>
+                <p>Singly and doubly linked lists are used for dynamic memory structures.</p>
+            </div>
+        </section>
+
+        <section id="stacks">
+            <h2>Stacks & Queues</h2>
+            <div class="card">
+                <h3>Example:</h3>
+                <pre><code>Stack&lt;Integer&gt; stack = new Stack&lt;&gt;();  
+stack.push(10);  
+stack.pop();</code></pre>
+                <p>Stack uses LIFO, Queue uses FIFO logic to store elements.</p>
+            </div>
+        </section>
+
+        <section id="trees">
+            <h2>Binary Trees</h2>
+            <div class="card">
+                <h3>Example:</h3>
+                <pre><code>class TreeNode {
+  int val;
+  TreeNode left, right;
+  TreeNode(int val) {
+    this.val = val;
+  }
+}</code></pre>
+                <p>Binary Trees are used in searching, sorting, and organizing hierarchical data.</p>
+            </div>
+        </section>
+
+        <section id="sorting">
+            <h2>Sorting Algorithms</h2>
+            <div class="card">
+                <h3>Bubble Sort in Java</h3>
+                <pre><code>for (int i = 0; i &lt; n-1; i++) {
+  for (int j = 0; j &lt; n-i-1; j++) {
+    if (arr[j] &gt; arr[j+1]) {
+      int temp = arr[j];
+      arr[j] = arr[j+1];
+      arr[j+1] = temp;
+    }
+  }
+}</code></pre>
+                <p>Sorting helps organize data. Java supports custom and built-in sorting.</p>
+            </div>
+        </section>
+
+        <section id="resources">
+            <h2>Learning Resources</h2>
+            <ul>
+                <li><a href="https://www.geeksforgeeks.org/data-structures/" target="_blank">GeeksForGeeks DSA</a></li>
+                <li><a href="https://leetcode.com" target="_blank">LeetCode Practice</a></li>
+                <li><a href="https://www.interviewbit.com/" target="_blank">InterviewBit</a></li>
+                <li><a href="https://visualgo.net/en" target="_blank">Visual Algo</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Sangmesh | Built with ❤️ and DSA With Java</p>
+    </footer>
+
+    <script>
+        // Reveal sections when scrolled into view
+        document.addEventListener("DOMContentLoaded", () => {
+            const sections = document.querySelectorAll("section");
+
+            const revealOnScroll = () => {
+                const scrollY = window.scrollY;
+                const viewportHeight = window.innerHeight;
+
+                sections.forEach((section) => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollY + viewportHeight - 100 > sectionTop) {
+                        section.classList.add("visible");
+                    }
+                });
+            };
+
+            window.addEventListener("scroll", revealOnScroll);
+            revealOnScroll(); // initial check
+        });
+
+    </script>
+    <script src="theme.js"></script>
+</body>
+
+</html>

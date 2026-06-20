@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI & Machine Learning</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+ <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  cursor: none;
+}
+
+header {
+  background: transparent;
+  color: var(--text-main);
+  padding: 60px 20px 40px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: var(--card-bg);
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+  padding: 15px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 10;
+}
+
+nav a {
+  color: var(--text-main);
+  text-decoration: none;
+  margin: 10px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: none;
+}
+
+nav a:hover {
+  color: var(--accent-1);
+  text-shadow: 0 0 10px var(--glow);
+}
+
+main {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 10;
+}
+
+section {
+  margin-bottom: 60px;
+}
+
+section h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cards {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-left: 6px solid var(--accent-1);
+  padding: 25px;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px var(--glow);
+  border-left-color: var(--accent-2);
+}
+
+ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+
+.resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.resources a {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: white;
+  font-weight: 600;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  cursor: none;
+}
+
+.resources a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px var(--glow);
+}
+
+footer {
+  background: var(--card-bg);
+  color: var(--text-muted);
+  text-align: center;
+  padding: 25px 20px;
+  border-top: 1px solid var(--card-border);
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 10;
+}
+
+ </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle-global" id="themeToggleGlobal" title="Toggle Theme">
+      <i class="fas fa-sun"></i>
+  </button>
+
+  <!-- Particles Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <h1 style="font-size: 3.5rem; font-weight: 800; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><i class="fas fa-robot"></i> AI & Machine Learning</h1>
+    <p>Explore the future of technology</p>
+    <p style="color: var(--text-muted);">Grouped by Sangmesh</p>
+  </header>
+
+  <nav>
+    <a href="#intro">Introduction</a>
+    <a href="#applications">Applications</a>
+    <a href="#technologies">Technologies</a>
+    <a href="#resources">Resources</a>
+  </nav>
+
+  <main>
+    <section id="intro">
+      <h2>What is AI & ML?</h2>
+      <p>
+        Artificial Intelligence (AI) is the simulation of human intelligence processes by machines,
+        especially computer systems. Machine Learning (ML) is a subset of AI focused on enabling machines
+        to learn from data and improve over time without being explicitly programmed.
+      </p>
+    </section>
+
+    <section id="applications">
+      <h2>Real-world Applications</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Healthcare</h3>
+          <p>AI powers diagnostic tools, drug discovery, and robotic surgery.</p>
+        </div>
+        <div class="card">
+          <h3>Finance</h3>
+          <p>ML detects fraud, predicts stock trends, and automates trading.</p>
+        </div>
+        <div class="card">
+          <h3>Autonomous Vehicles</h3>
+          <p>Self-driving cars use AI for navigation, decision making, and safety.</p>
+        </div>
+        <div class="card">
+          <h3>Customer Service</h3>
+          <p>Chatbots and virtual assistants use NLP to assist users 24/7.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="technologies">
+      <h2>Key Technologies</h2>
+      <ul>
+        <li>Natural Language Processing (NLP)</li>
+        <li>Neural Networks & Deep Learning</li>
+        <li>Computer Vision</li>
+        <li>Reinforcement Learning</li>
+        <li>Edge AI</li>
+      </ul>
+    </section>
+
+    <section id="resources">
+      <h2>Resources to Learn</h2>
+      <div class="resources">
+        <a href="https://www.coursera.org/" target="_blank">Coursera</a>
+        <a href="https://www.edx.org/" target="_blank">edX</a>
+        <a href="https://www.kaggle.com/" target="_blank">Kaggle</a>
+        <a href="https://www.tensorflow.org/" target="_blank">TensorFlow</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Sangmesh | Built with ❤️ and JavaScript</p>
+  </footer>
+
+  <script>
+// Optional: Add scroll reveal animation
+document.addEventListener("DOMContentLoaded", () => {
+  const sections = document.querySelectorAll("section");
+
+  const reveal = () => {
+    sections.forEach((section) => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        section.style.opacity = 1;
+        section.style.transform = "translateY(0)";
+      }
+    });
+  };
+
+  sections.forEach((section) => {
+    section.style.opacity = 0;
+    section.style.transform = "translateY(40px)";
+    section.style.transition = "all 0.6s ease-out";
+  });
+
+  window.addEventListener("scroll", reveal);
+  reveal();
+});
+
+  </script>
+  <script src="theme.js"></script>
+</body>
+</html>

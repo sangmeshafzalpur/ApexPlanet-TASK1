@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Awareness</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      margin: 0;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.5s ease, color 0.5s ease;
+      cursor: none;
+    }
+
+    header {
+      background-color: transparent;
+      color: var(--text-main);
+      padding: 60px 1rem 40px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin-bottom: 0.5rem;
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+    }
+
+    header p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      text-align: center;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: var(--card-bg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid var(--accent-1);
+      border-radius: 0 12px 12px 0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      backdrop-filter: blur(12px);
+      color: var(--text-main);
+      cursor: none;
+    }
+
+    li:hover {
+      transform: translateX(10px);
+      box-shadow: 0 10px 25px var(--glow);
+      border-left-color: var(--accent-2);
+    }
+
+    footer {
+      background-color: var(--card-bg);
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      border-top: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 0 1rem;
+      }
+
+      header, footer {
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle-global" id="themeToggleGlobal" title="Toggle Theme">
+      <i class="fas fa-sun"></i>
+  </button>
+
+  <!-- Particles Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <h1 style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><i class="fas fa-shield-alt"></i> Cybersecurity Awareness</h1>
+    <p>Stay safe in the digital world with these essential tips</p>
+    <p style="color: var(--text-muted);">Grouped by Sangmesh</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Top Cybersecurity Tips</h2>
+      <ul id="cyberTips"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Sangmesh | Built with ❤️ and CyberSecurity</p>
+  </footer>
+
+  <script>
+    const tips = [
+      "Use strong, unique passwords for each of your accounts.",
+      "Enable Two-Factor Authentication (2FA) wherever possible.",
+      "Think before clicking suspicious email links or attachments.",
+      "Keep your operating system, browser, and software updated.",
+      "Install a reputable antivirus and keep it updated.",
+      "Backup important data regularly to external or cloud storage.",
+      "Avoid using public Wi-Fi without a VPN.",
+      "Review app permissions before installing new software.",
+      "Log out of accounts after using shared or public computers.",
+      "Stay informed about the latest cybersecurity threats and scams."
+    ];
+
+    const tipList = document.getElementById("cyberTips");
+
+    tips.forEach((tip) => {
+      const li = document.createElement("li");
+      li.textContent = tip;
+      tipList.appendChild(li);
+    });
+  </script>
+  <script src="theme.js"></script>
+</body>
+</html>

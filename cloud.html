@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cloud Computing Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      transition: background-color 0.5s ease, color 0.5s ease;
+      cursor: none;
+    }
+
+    header {
+      background-color: transparent;
+      color: var(--text-main);
+      padding: 60px 20px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin-bottom: 0.5rem;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2rem 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-top: 2rem;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid var(--accent-1);
+      border-radius: 0 12px 12px 0;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      backdrop-filter: blur(12px);
+      color: var(--text-main);
+      cursor: none;
+    }
+
+    .card:hover {
+      transform: translateX(10px);
+      box-shadow: 0 10px 25px var(--glow);
+      border-left-color: var(--accent-2);
+    }
+
+    footer {
+      background-color: var(--card-bg);
+      color: var(--text-muted);
+      text-align: center;
+      padding: 25px 10px;
+      margin-top: 3rem;
+      border-top: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 1rem;
+      }
+
+      .card {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle-global" id="themeToggleGlobal" title="Toggle Theme">
+      <i class="fas fa-sun"></i>
+  </button>
+
+  <!-- Particles Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <h1 style="font-size: 3.5rem; font-weight: 800; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><i class="fas fa-cloud"></i> Cloud Computing</h1>
+    <p>Revolutionizing the way we store, process, and access data</p>
+     <p>Grouped by Sangmesh</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>What is Cloud Computing?</h2>
+      <p>Cloud computing is the delivery of computing services like servers, storage, databases, networking, software, analytics, and intelligence—over the Internet (“the cloud”)—to offer faster innovation, flexible resources, and economies of scale.</p>
+    </section>
+
+    <section>
+      <h2>Key Benefits</h2>
+      <ul id="benefits-list"></ul>
+    </section>
+
+    <section>
+      <h2>Types of Cloud Services</h2>
+      <div id="types-list"></div>
+    </section>
+  </main>
+
+  <footer>
+   <p>© 2025 Sangmesh | Built with ❤️ and CloudComputing</p>
+  </footer>
+
+  <script>
+    const benefits = [
+      "Cost Efficiency – Pay only for what you use.",
+      "Scalability – Easily scale resources up or down.",
+      "Performance – Fast and reliable infrastructure.",
+      "Security – Advanced security features and compliance.",
+      "Accessibility – Access from anywhere with internet.",
+      "Disaster Recovery – Backup and restore data quickly."
+    ];
+
+    const types = [
+      {
+        title: "Infrastructure as a Service (IaaS)",
+        detail: "Provides virtualized computing resources like servers, storage, and networking. Examples: AWS EC2, Google Compute Engine."
+      },
+      {
+        title: "Platform as a Service (PaaS)",
+        detail: "Offers development tools, database management, and operating systems. Examples: Google App Engine, Microsoft Azure App Services."
+      },
+      {
+        title: "Software as a Service (SaaS)",
+        detail: "Delivers software over the internet on a subscription basis. Examples: Gmail, Microsoft 365, Dropbox."
+      }
+    ];
+
+    // Populate Benefits List
+    const benefitsList = document.getElementById("benefits-list");
+    benefits.forEach(benefit => {
+      const li = document.createElement("li");
+      li.className = "card";
+      li.textContent = benefit;
+      benefitsList.appendChild(li);
+    });
+
+    // Populate Types List
+    const typesList = document.getElementById("types-list");
+    types.forEach(type => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `<strong>${type.title}</strong><br>${type.detail}`;
+      typesList.appendChild(div);
+    });
+  </script>
+  <script src="theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTFOLIO</title>
+    <script src="https://kit.fontawesome.com/d11db164d5.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle-global" id="themeToggleGlobal" title="Toggle Theme">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Particles Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="scrolling-banner">
+        <div class="scrolling-banner-text">
+            🚀 Welcome to Sangmesh's Portfolio – Explore Projects | Skills | Certificates | Contact Me 📩
+        </div>
+    </div>
+
+    <header id="header">
+        <div class="container" id="portfolio">
+            <nav>
+                <div class="left">My Portfolio..</div>
+                <ul id="sidemenu">
+                    <li><a href="#header">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio1">Showcase</a></li>
+                    <li><a href="#Contact">My Contact</a></li>
+                    <i class="fas fa-times close-icon" onclick="closeMenu()"></i>
+                </ul>
+                <i class="fas fa-bars menu-icon" onclick="openMenu()"></i>
+            </nav>
+        </div>
+        <div class="header-text reveal">
+            <p>WEB DEVELOPER</p>
+            <h1>Hey I'm <span>Sangmesh</span> <br> from VIJAYAPURA</h1>
+        </div>
+    </header>
+
+    <!-- ----------about-------- -->
+    <hr class="glass-divider">
+    <div id="about">
+        <div class="container">
+            <div class="row">
+                <!-- Profile Image -->
+                <div class="about-col-1 reveal">
+                    <div class="glass-card image-wrapper">
+                        <img src="IMG_E4699.JPG" alt="Sangmesh Photo">
+                    </div>
+                </div>
+                <!-- About Content -->
+                <div class="about-col-2 reveal">
+                    <h1 class="sub-title">About Me</h1>
+                    <div class="glass-card">
+                        <p>
+                            Hello! My name is <strong>Sangmesh Dayanand Afzalpur</strong>. I am currently pursuing a degree
+                            in <strong>Computer Science and Engineering (CSE)</strong>. My interests lie in programming,
+                            software development, and web designing.
+                        </p>
+                        <p>
+                            I chose CSE because I am passionate about understanding how software works. I enjoy working with
+                            technologies like <strong>DSA with JAVA</strong>, <strong>Web Development</strong>, <strong>Cloud
+                                Computing</strong>, and <strong>AI and ML</strong>, <strong>Data Science</strong>
+                            and I continuously improve my coding skills through academic learning and personal projects.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tabs-section" class="reveal">
+        <div class="glass-card">
+            <div class="tab-titles">
+                <p class="tab-links active-link" onclick="openTab('skills')">Skills</p>
+                <p class="tab-links" onclick="openTab('experience')">Experience</p>
+                <p class="tab-links" onclick="openTab('education')">Education</p>
+            </div>
+            <!-- Skills Tab -->
+            <div class="tab-contents active-tab" id="skills">
+                <ul>
+                    <li><span>Web Development</span><br>HTML, CSS, JavaScript</li>
+                    <li><span>CyberSecurity</span><br>Protecting digital devices, networks, and sensitive data from cyber threats</li>
+                    <li><span>Data Science</span><br>Extracting insights from data using analytical tools and techniques</li>
+                    <li><span>Cloud Computing</span><br>Using computing services like servers, storage, networking, and software</li>
+                </ul>
+            </div>
+            <!-- Experience Tab -->
+            <div class="tab-contents" id="experience">
+                <ul>
+                    <li><span>Web Development</span><br>Worked on multiple hands-on web projects and personal websites</li>
+                    <li><span>CyberSecurity</span><br>Gained experience in securing data, systems, and networks</li>
+                    <li><span>Data Science</span><br>Explored data visualization and real-world dataset analysis</li>
+                    <li><span>Cloud Computing</span><br>Worked with services like AWS and learned infrastructure delivery</li>
+                </ul>
+            </div>
+            <!-- Education Tab -->
+            <div class="tab-contents" id="education">
+                <ul>
+                    <li><span>2017–2020</span><br>Completed High School in Vijayapura</li>
+                    <li><span>2019–2020</span><br>Completed SSLC from Vijayapura</li>
+                    <li><span>2022–2023</span><br>Completed PUC Science in Vijayapura</li>
+                    <li><span>2023–2027</span><br>Pursuing BE in Computer Science Engineering, Vijayapura</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <hr class="glass-divider">
+    <!-- services port -->
+    <section id="services">
+        <div class="container">
+            <h1 class="section-title reveal">Skills Section</h1>
+            <div class="service-list">
+                <div class="service-card glass-card reveal">
+                    <h2>Machine Learning with AI</h2>
+                    <p>Machine learning uses algorithms that learn from data to find insights, unlike traditional models like GLMs that rely on predefined rules.</p>
+                    <a href="machine.html">Learn more</a>
+                </div>
+                <div class="service-card glass-card reveal">
+                    <h2>Data Structures & Algorithms (Java)</h2>
+                    <p>Master efficient algorithms and data structures to build optimal code and prepare for technical interviews.</p>
+                    <a href="dsawith.html">Learn more</a>
+                </div>
+                <div class="service-card glass-card reveal">
+                    <h2>Web Development</h2>
+                    <p>Learn frontend, backend, and full-stack web development – from HTML/CSS to databases and server-side scripting.</p>
+                    <a href="web.html">Learn more</a>
+                </div>
+                <div class="service-card glass-card reveal">
+                    <h2>Cloud Computing</h2>
+                    <p>Use on-demand services like storage and servers via the internet. Cloud offers flexibility, scalability, and cost savings.</p>
+                    <a href="cloud.html">Learn more</a>
+                </div>
+                <div class="service-card glass-card reveal">
+                    <h2>Data Science</h2>
+                    <p>Extract insights from structured and unstructured data using statistics, algorithms, and domain knowledge.</p>
+                    <a href="datasci.html">Learn more</a>
+                </div>
+                <div class="service-card glass-card reveal">
+                    <h2>Cybersecurity</h2>
+                    <p>Protect digital systems and data using best practices and tools to defend against cyber threats.</p>
+                    <a href="cyber.html">Learn more</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="glass-divider">
+    <!-- ----------Portfolio-------------->
+    <div id="portfolio1">
+        <div class="container">
+            <h1 class="sub-title reveal" style="text-align: center; margin-bottom: 40px;">Portfolio Showcase</h1>
+            <div class="work-list">
+                <!-- Project 1 -->
+                <div class="work glass-card reveal tilt-card">
+                    <img src="https://th.bing.com/th/id/OIP.taUoCLJA-zrXTRbWoOyohwHaEK?w=287&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Project Image">
+                    <div class="layer">
+                        <h3>Projects</h3>
+                        <a href="project.html"><i class="fa-solid fa-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <!-- Certificates -->
+                <div class="work glass-card reveal tilt-card">
+                    <img src="https://th.bing.com/th/id/R.0b8a71ef21b5b3d31390c9cf6193317f?rik=EoN3xcyBuRQ5ng&riu=http%3a%2f%2fdubai-tuitions.com%2fassets%2fimg%2fmenu-inner%2fcertification%2fcertfitmp.png&ehk=T0ikFFKjnbmRBdYb112fPLIeYIxQdHK6h7SIMQxvxcg%3d&risl=&pid=ImgRaw&r=0" alt="Certificate Image">
+                    <div class="layer">
+                        <h3>Certificates</h3>
+                        <a href="certificates.html"><i class="fa-solid fa-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <!-- Tech Stack -->
+                <div class="work glass-card reveal tilt-card">
+                    <img src="teck stack.jpg" alt="Tech Stack Image">
+                    <div class="layer">
+                        <h3>Tech Stack</h3>
+                        <a href="teck.html"><i class="fa-solid fa-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="btn reveal">Back</a>
+        </div>
+    </div>
+
+    <hr class="glass-divider">
+    <!-- ---------contacts----------->
+    <div id="Contact">
+        <div class="container">
+            <div class="row">
+                <div class="contact-left reveal">
+                    <h1 class="sub-title">My Contact</h1>
+                    <div class="glass-card" style="margin-top: 20px;">
+                        <p><i class="fa-solid fa-paper-plane"></i> sangmeshafzalpur9@gmail.com</p>
+                        <p><i class="fa-solid fa-phone"></i> 8884878879</p>
+                        <div class="social-icons">
+                            <a href="https://www.instagram.com/sda_888_mafia?igsh=ajV0cTN3Y2VreHFo&utm_source=ig_contact_invite"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/share/15AdyYCHhG/?mibextid=wwXIfr"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.twitter.com"><i class="fab fa-twitter-square"></i></a>
+                            <a href="https://www.github.com"><i class="fab fa-github"></i></a>
+                        </div>
+                        <a href="html notes.pdf" download class="btn btn2" style="margin-top: 30px;">Download CV</a>
+                    </div>
+                </div>
+                <div class="contact-right reveal">
+                    <form name="submit-to-google-sheet" class="glass-card" style="margin-top: 20px;">
+                        <input type="text" name="Name" placeholder="Your Name" required>
+                        <input type="email" name="email" placeholder="Your Email" required>
+                        <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
+                        <button type="submit" class="btn btn2" style="width: 100%;">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 Sangmesh | Built with ❤️ | Redesigned with 🔴</p>
+        </div>
+    </div>
+
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

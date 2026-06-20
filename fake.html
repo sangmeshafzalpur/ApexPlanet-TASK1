@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Portfolio</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden;
+            cursor: none;
+        }
+
+        /* Welcome screen styles */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: transparent;
+            color: var(--text-main);
+            text-align: center;
+            transition: opacity 1s ease, transform 1s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Animated welcome text */
+        .welcome-text {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            animation: fadeIn 2s ease;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px var(--glow);
+        }
+
+        /* Enter button */
+        a {
+            margin-top: 40px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-main);
+            border-radius: 30px;
+            cursor: none;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeIn 3s ease;
+        }
+
+        a:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: white;
+            box-shadow: 0 10px 25px var(--glow);
+            border-color: transparent;
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle-global" id="themeToggleGlobal" title="Toggle Theme">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Particles Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="welcome-screen" id="welcome">
+        <div class="welcome-text">Welcome to My <br>Portfolio Website</div>
+        <a href="index.html" onclick="hideWelcome(event)">Enter Portfolio</a>
+    </div>
+    <script>
+        function hideWelcome(event) {
+            event.preventDefault();
+            const welcome = document.getElementById('welcome');
+            welcome.style.opacity = '0';
+            welcome.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 800);
+        }
+    </script>
+    <script src="theme.js"></script>
+</body>
+
+</html>

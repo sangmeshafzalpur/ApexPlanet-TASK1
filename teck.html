@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teck Stack</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            cursor: none;
+        }
+
+        .Teck h1 {
+            display: flex;
+            overflow: hidden;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 50px;
+            text-align: center;
+            padding: 50px;
+            margin-top: 30px;
+            color: rgb(60, 60, 60);
+            transition: opacity 1s ease;
+        }
+
+        /* Responsive Typography */
+        @media (max-width: 600px) {
+            .Teck h1 {
+                font-size: 2.5rem;
+            }
+
+            .left-arrow::before {
+                font-size: 24px;
+                padding: 5px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .projects h1 {
+                font-size: 2rem;
+            }
+
+            .left-arrow::before {
+                font-size: 20px;
+                padding: 4px 12px;
+                top: 83px;
+                left: -8px;
+            }
+        }
+
+
+
+        #tech-stack {
+            padding: 20px 20px 80px;
+            background-color: transparent;
+            text-align: center;
+        }
+
+        #tech-stack h2 {
+            font-size: 3rem;
+            margin-bottom: 50px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px var(--glow);
+        }
+
+        .tech-category {
+            margin-bottom: 60px;
+        }
+
+        .tech-category h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .tech-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            width: 110px;
+            height: 130px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: none;
+            backdrop-filter: blur(12px);
+        }
+
+        .tech-item i {
+            font-size: 45px;
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .tech-item p {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--glow);
+            border-color: var(--accent-1);
+        }
+        
+        .tech-item:hover i {
+            transform: scale(1.2);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .tech-item {
+                width: 80px;
+                height: 100px;
+            }
+
+            .tech-item i {
+                font-size: 32px;
+            }
+
+            .tech-item p {
+                font-size: 12px;
+            }
+        }
+
+        /* Footer Styling */
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 25px 10px;
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+        }
+
+        footer a {
+            color: var(--accent-1);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            color: var(--accent-2);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle-global" id="themeToggleGlobal" title="Toggle Theme">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Particles Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <section id="tech-stack">
+        <h2>🚀 My Tech Stack</h2>
+        <!-- Frontend -->
+        <div class="tech-category">
+            <h3>🖼️ Frontend</h3>
+            <div class="tech-grid">
+                <div class="tech-item"><i class="devicon-html5-plain colored"></i>
+                    <p>HTML5</p>
+                </div>
+                <div class="tech-item"><i class="devicon-css3-plain colored"></i>
+                    <p>CSS3</p>
+                </div>
+                <div class="tech-item"><i class="devicon-javascript-plain colored"></i>
+                    <p>JavaScript</p>
+                </div>
+                <div class="tech-item"><i class="devicon-typescript-plain colored"></i>
+                    <p>TypeScript</p>
+                </div>
+                <div class="tech-item"><i class="devicon-react-original colored"></i>
+                    <p>React</p>
+                </div>
+                <div class="tech-item"><i class="devicon-nextjs-original-wordmark"></i>
+                    <p>Next.js</p>
+                </div>
+                <div class="tech-item"><i class="devicon-tailwindcss-plain colored"></i>
+                    <p>Tailwind</p>
+                </div>
+                <div class="tech-item"><i class="devicon-bootstrap-plain colored"></i>
+                    <p>Bootstrap</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="tech-category">
+            <h3>⚙️ Backend</h3>
+            <div class="tech-grid">
+                <div class="tech-item"><i class="devicon-nodejs-plain colored"></i>
+                    <p>Node.js</p>
+                </div>
+                <div class="tech-item"><i class="devicon-express-original colored"></i>
+                    <p>Express</p>
+                </div>
+                <div class="tech-item"><i class="devicon-nestjs-plain colored"></i>
+                    <p>NestJS</p>
+                </div>
+                <div class="tech-item"><i class="devicon-django-plain colored"></i>
+                    <p>Django</p>
+                </div>
+                <div class="tech-item"><i class="devicon-flask-original colored"></i>
+                    <p>Flask</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Database -->
+        <div class="tech-category">
+            <h3>🗄️ Databases</h3>
+            <div class="tech-grid">
+                <div class="tech-item"><i class="devicon-mongodb-plain colored"></i>
+                    <p>MongoDB</p>
+                </div>
+                <div class="tech-item"><i class="devicon-mysql-plain colored"></i>
+                    <p>MySQL</p>
+                </div>
+                <div class="tech-item"><i class="devicon-postgresql-plain colored"></i>
+                    <p>PostgreSQL</p>
+                </div>
+                <div class="tech-item"><i class="devicon-firebase-plain colored"></i>
+                    <p>Firebase</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cloud / DevOps -->
+        <div class="tech-category">
+            <h3>☁️ Cloud & DevOps</h3>
+            <div class="tech-grid">
+                <div class="tech-item"><i class="devicon-docker-plain colored"></i>
+                    <p>Docker</p>
+                </div>
+                <div class="tech-item"><i class="devicon-aws-plain colored"></i>
+                    <p>AWS</p>
+                </div>
+                <div class="tech-item"><i class="devicon-vercel-original colored"></i>
+                    <p>Vercel</p>
+                </div>
+                <div class="tech-item"><i class="devicon-netlify-plain colored"></i>
+                    <p>Netlify</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="tech-category">
+            <h3>🛠️ Tools & Others</h3>
+            <div class="tech-grid">
+                <div class="tech-item"><i class="devicon-git-plain colored"></i>
+                    <p>Git</p>
+                </div>
+                <div class="tech-item"><i class="devicon-github-original colored"></i>
+                    <p>GitHub</p>
+                </div>
+                <div class="tech-item"><i class="devicon-vscode-plain colored"></i>
+                    <p>VS Code</p>
+                </div>
+                <div class="tech-item"><i class="devicon-postman-plain colored"></i>
+                    <p>Postman</p>
+                </div>
+                <div class="tech-item"><i class="devicon-figma-plain colored"></i>
+                    <p>Figma</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Devicon CDN (Place in <head> or before closing </body>) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+    <footer>
+        &copy; <span id="year"></span> Sangmesh Afzalpur. All rights reserved.
+    </footer>
+    <script src="theme.js"></script>
+</body>
+
+</html>

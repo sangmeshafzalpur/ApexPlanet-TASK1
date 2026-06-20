@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Science Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+      margin: 0;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      transition: background-color 0.5s ease, color 0.5s ease;
+      cursor: none;
+    }
+
+    header {
+      background-color: transparent;
+      color: var(--text-main);
+      text-align: center;
+      padding: 60px 1rem 40px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin-bottom: 0.5rem;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-top: 2rem;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid var(--accent-1);
+      border-radius: 0 12px 12px 0;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      backdrop-filter: blur(12px);
+      color: var(--text-main);
+      cursor: none;
+    }
+
+    .card:hover {
+      transform: translateX(10px);
+      box-shadow: 0 10px 25px var(--glow);
+      border-left-color: var(--accent-2);
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    footer {
+      background-color: var(--card-bg);
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-top: 3rem;
+      border-top: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        font-size: 0.95rem;
+      }
+
+      main {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle-global" id="themeToggleGlobal" title="Toggle Theme">
+      <i class="fas fa-sun"></i>
+  </button>
+
+  <!-- Particles Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <h1 style="font-size: 3.5rem; font-weight: 800; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><i class="fas fa-database"></i> Data Science</h1>
+    <p>Unlocking insights from data using science, algorithms, and technology</p>
+    <p style="color: var(--text-muted);">Grouped by Sangmesh</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>What is Data Science?</h2>
+      <p>Data Science is a multidisciplinary field that uses scientific methods, processes, algorithms, and systems to extract knowledge and insights from structured and unstructured data. It combines statistics, computer science, and domain knowledge.</p>
+    </section>
+
+    <section>
+      <h2>Key Components of Data Science</h2>
+      <ul id="components-list"></ul>
+    </section>
+
+    <section>
+      <h2>Popular Tools in Data Science</h2>
+      <ul id="tools-list"></ul>
+    </section>
+
+    <section>
+      <h2>Real-World Applications</h2>
+      <ul id="applications-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Sangmesh | Built with ❤️ and DataScience</p>
+  </footer>
+
+  <script>
+    const components = [
+      "Data Collection",
+      "Data Cleaning and Preprocessing",
+      "Exploratory Data Analysis (EDA)",
+      "Statistical Modeling",
+      "Machine Learning and AI",
+      "Data Visualization",
+      "Deployment and Monitoring"
+    ];
+
+    const tools = [
+      "Python & R",
+      "Jupyter Notebooks",
+      "Pandas & NumPy",
+      "Scikit-learn & TensorFlow",
+      "SQL & NoSQL Databases",
+      "Power BI & Tableau",
+      "Apache Spark & Hadoop"
+    ];
+
+    const applications = [
+      "Fraud Detection in Banking",
+      "Customer Segmentation in Marketing",
+      "Predictive Maintenance in Manufacturing",
+      "Recommendation Systems in E-commerce",
+      "Disease Prediction in Healthcare",
+      "Sentiment Analysis on Social Media",
+      "Stock Price Prediction in Finance"
+    ];
+
+    function populateList(listId, items) {
+      const ul = document.getElementById(listId);
+      items.forEach(item => {
+        const li = document.createElement("li");
+        li.className = "card";
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+    }
+
+    populateList("components-list", components);
+    populateList("tools-list", tools);
+    populateList("applications-list", applications);
+  </script>
+  <script src="theme.js"></script>
+</body>
+</html>
