@@ -70,6 +70,32 @@
             box-shadow: 0 0 20px var(--glow);
         }
 
+        /* Added styling for the global theme toggle button used in HTML */
+        .theme-toggle-global {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: none;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .theme-toggle-global:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 0 20px var(--glow);
+        }
+
         /* Filters */
         .filters {
             display: flex;
@@ -366,10 +392,11 @@
         
         <div class="filters">
             <button class="filter-btn active" data-filter="all">All Certificates</button>
-            <button class="filter-btn" data-filter="dev">Development</button>
-            <button class="filter-btn" data-filter="ai">Data & AI</button>
             <button class="filter-btn" data-filter="security">Cybersecurity</button>
-            <button class="filter-btn" data-filter="cloud">Cloud</button>
+            <button class="filter-btn" data-filter="dev">Web Dev</button>
+            <button class="filter-btn" data-filter="ai">AI & Management</button>
+            <button class="filter-btn" data-filter="data">Data Analytics</button>
+            <button class="filter-btn" data-filter="achievement">Achievements</button>
         </div>
     </header>
 
@@ -395,73 +422,93 @@
         const certificates = [
             {
                 id: 1,
-                title: "AI and Machine Learning",
-                issuer: "Coursera",
-                date: "Oct 2025",
-                category: "ai",
-                catLabel: "AI / ML",
-                img: "https://d1x3eomzsc6lfz.cloudfront.net/tradeprin/images/products_gallery_images/Custom-Printed-Certificates-x2.png",
-                desc: "Demonstrated expertise in neural networks, deep learning architectures, and predictive modeling."
+                title: "AI & Cyber Security Mastery 2026",
+                issuer: "Udemy",
+                date: "June 24, 2026",
+                category: "security",
+                catLabel: "Cybersecurity",
+                img: "Ai & Cybersecurity.jpeg",
+                desc: "Certificate of Completion by instructor Emin Pazarac. Covered AI-driven cybersecurity strategies and digital threat protection. (3 total hours)"
             },
             {
                 id: 2,
-                title: "Modern Web Development",
+                title: "React JS – A Deep Dive",
                 issuer: "Udemy",
-                date: "Aug 2025",
+                date: "Sept. 8, 2025",
                 category: "dev",
                 catLabel: "Web Dev",
-                img: "https://d1x3eomzsc6lfz.cloudfront.net/tradeprin/images/products_gallery_images/Custom-Printed-Certificates-x2.png",
-                desc: "Mastered full-stack paradigms including React, Node.js, and complex state management."
+                img: "React Js.jpeg",
+                desc: "Certificate of Completion by instructor Ramesh B. Mastered advanced React concepts, hooks, and modern frontend architecture. (20 total hours)"
             },
             {
                 id: 3,
-                title: "DSA with Java Masterclass",
-                issuer: "CodeAcademy",
-                date: "Jan 2026",
+                title: "HTML & CSS Bootcamp",
+                issuer: "LetsUpgrade",
+                date: "Sept. 8, 2025",
                 category: "dev",
-                catLabel: "Software Eng",
-                img: "https://d1x3eomzsc6lfz.cloudfront.net/tradeprin/images/products_gallery_images/Custom-Printed-Certificates-x2.png",
-                desc: "Solved complex algorithmic challenges using optimized data structures in Java."
+                catLabel: "Web Dev",
+                img: "HTMLCSS.jpeg",
+                desc: "Successfully completed the HTML & CSS Bootcamp (1–3 Sept 2025). Issued in collaboration with NSDC, ITM Edutech Training Pvt. Ltd., and GDG MAD. Certificate No: LUEHTMLSEPT125986"
             },
             {
                 id: 4,
-                title: "Cybersecurity Fundamentals",
-                issuer: "CompTIA",
-                date: "Mar 2026",
-                category: "security",
-                catLabel: "Security",
-                img: "https://d1x3eomzsc6lfz.cloudfront.net/tradeprin/images/products_gallery_images/Custom-Printed-Certificates-x2.png",
-                desc: "Acquired critical skills in network defense, cryptography, and risk mitigation."
+                title: "Data Analytics Job Simulation",
+                issuer: "Deloitte (Forage)",
+                date: "Feb. 20, 2026",
+                category: "data",
+                catLabel: "Data Analytics",
+                img: "dataanalyst.jpeg",
+                desc: "Completed practical tasks in Data Analysis and Forensic Technology over February 2026. Signed by Tina McCreery, Chief Human Resources Officer, Deloitte."
             },
             {
                 id: 5,
-                title: "AWS Cloud Practitioner",
-                issuer: "Amazon",
-                date: "May 2026",
-                category: "cloud",
-                catLabel: "Cloud",
-                img: "https://d1x3eomzsc6lfz.cloudfront.net/tradeprin/images/products_gallery_images/Custom-Printed-Certificates-x2.png",
-                desc: "Validated understanding of AWS Cloud concepts, security, and architecture principles."
+                title: "AI-Powered Project Management: Lead Smarter",
+                issuer: "Udemy",
+                date: "Feb. 1, 2026",
+                category: "ai",
+                catLabel: "AI & Management",
+                img: "AIPowered.jpeg",
+                desc: "Certificate of Completion by instructors Anton Voroniuk, Adelina Martiniuc, and Anton Voroniuk Support. (1 total hour)"
             },
             {
                 id: 6,
-                title: "Data Science Bootcamp",
-                issuer: "DataCamp",
-                date: "Jun 2026",
+                title: "Artificial Intelligence: Concepts and Techniques",
+                issuer: "NPTEL / IISc Bangalore (SWAYAM)",
+                date: "Jul–Oct 2025",
                 category: "ai",
-                catLabel: "Data Science",
-                img: "https://d1x3eomzsc6lfz.cloudfront.net/tradeprin/images/products_gallery_images/Custom-Printed-Certificates-x2.png",
-                desc: "Explored statistical analysis, data visualization, and machine learning pipelines."
+                catLabel: "AI & Management",
+                img: "Ai NPTEL.jpeg",
+                desc: "NPTEL Online Certification (Funded by MoE, Govt. of India). 12-week course with a consolidated score of 58%. Online Assignments: 24.06/25 | Proctored Exam: 34.37/75. Roll No: NPTEL25CS159S1152400308"
             },
             {
                 id: 7,
-                title: "Global Hackathon Winner",
-                issuer: "DevPost",
-                date: "Jul 2026",
-                category: "dev",
+                title: "AI Arena 2.0 – Certificate of Participation",
+                issuer: "IEEE BLDEACET Student Branch",
+                date: "March 25, 2026",
+                category: "achievement",
                 catLabel: "Achievement",
-                img: "https://d1x3eomzsc6lfz.cloudfront.net/tradeprin/images/products_gallery_images/Custom-Printed-Certificates-x2.png",
-                desc: "Led a team to build an innovative scalable solution within a strict 48-hour deadline."
+                img: "Ai Areana Hackathon.jpeg",
+                desc: "Successfully participated in AI Arena 2.0 organized by IEEE BLDEACET Student Branch at BLDEA's V.P. Dr. P.G. Halakatti College of Engineering & Technology, Vijayapura. Demonstrated innovation and prototyping abilities in AI."
+            },
+            {
+                id: 8,
+                title: "INVICTUS-2025: 2nd Prize – Swizzagged (Tech Quiz)",
+                issuer: "BLDEA's VP Dr. PG Halakatti College",
+                date: "May 8, 2025",
+                category: "achievement",
+                catLabel: "Achievement",
+                img: "IEEE Quiz.jpeg",
+                desc: "Certificate of Achievement at INVICTUS-2025 National Level Tech Fest. Secured 2nd Prize in Swizzagged (Tech Quiz) organized by the Department of Electrical & Electronics."
+            },
+            {
+                id: 9,
+                title: "Data Structures and Algorithms In Java (DSA)",
+                issuer: "Udemy",
+                date: "June 24, 2026",
+                category: "dev",
+                catLabel: "Web Dev",
+                img: "DSA in java.jpeg",
+                desc: "Certificate of Completion by instructor Deepali Srivastava. Mastered core data structures and algorithms in Java for optimal problem-solving. (10.5 total hours)"
             }
         ];
 
@@ -511,7 +558,6 @@
             
             // Initialize VanillaTilt
             VanillaTilt.init(document.querySelectorAll(".cert-card"));
-            attachCursorHoverEvents();
         }
 
         renderCards();
